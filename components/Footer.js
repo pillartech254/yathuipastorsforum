@@ -1,0 +1,36 @@
+import Link from 'next/link';
+import { nav, contacts, site } from '@/lib/content';
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="cols">
+          <div>
+            <h3>{site.name}</h3>
+            <p>An interdenominational group of preachers in {site.location}, serving one God together since {site.founded}.</p>
+          </div>
+          <div>
+            <h3>Pages</h3>
+            <ul>
+              {nav.map((n) => (
+                <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Call us</h3>
+            <ul>
+              {contacts.map((c) => (
+                <li key={c.role}>{c.role}: <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="small">
+          &copy; {new Date().getFullYear()} {site.name}. Non-political and non-profit. <Link href="/admin">Admin</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
