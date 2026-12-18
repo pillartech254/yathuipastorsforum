@@ -78,6 +78,135 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .page-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: .4em; }
 .page-hero p { color: #d3dbea; font-size: 1.15rem; margin: 0; }
 
+/* What we do: layered depth and gentle motion */
+.what-we-do-hero {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 84% 20%, rgba(184, 134, 47, .22), transparent 32%),
+    radial-gradient(ellipse at 72% 110%, rgba(54, 91, 151, .48), transparent 45%),
+    linear-gradient(125deg, #101d36 15%, #18365f 100%);
+}
+.what-we-do-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  aspect-ratio: 1;
+  right: max(8%, calc((100vw - var(--wrap)) / 2));
+  top: 18%;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255, 255, 255, .025), 0 0 0 50px rgba(255, 255, 255, .02);
+  animation: orbit-drift 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.what-we-do-hero .wrap { position: relative; z-index: 1; }
+.what-we-do-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 5% 15%, rgba(232, 237, 246, .95), transparent 38%),
+    var(--paper);
+}
+.what-we-do-intro { margin: 0 0 2.2rem; }
+.section-kicker {
+  display: inline-block;
+  margin-bottom: .65rem;
+  color: #8b641f;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.what-we-do-intro h2 { margin-bottom: .4rem; }
+.what-we-do-intro p { margin: 0; color: var(--muted); }
+.objective-grid { perspective: 1200px; }
+.objective-card {
+  --card-lift: 0px;
+  position: relative;
+  isolation: isolate;
+  min-height: 195px;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgba(27, 58, 107, .12);
+  border-top: 3px solid var(--blue);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #fff 0%, #fff 66%, #f6f8fc 100%);
+  box-shadow: 0 5px 12px rgba(16, 29, 54, .045), 0 14px 28px rgba(16, 29, 54, .035);
+  transform: translateY(0) rotateX(0deg);
+  transform-style: preserve-3d;
+  animation: card-arrive .65s cubic-bezier(.2, .75, .25, 1) both;
+  animation-delay: calc(var(--card-index) * 65ms);
+  transition: transform .32s cubic-bezier(.2, .75, .25, 1), box-shadow .32s ease, border-color .32s ease;
+}
+.objective-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  aspect-ratio: 1;
+  right: -54px;
+  top: -62px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 237, 246, .9), rgba(232, 237, 246, 0) 70%);
+  transition: transform .45s ease;
+}
+.objective-card:hover, .objective-card:focus-within {
+  transform: translateY(-9px) rotateX(2deg) rotateY(-1deg);
+  border-color: rgba(184, 134, 47, .5);
+  border-top-color: var(--gold);
+  box-shadow: 0 10px 18px rgba(16, 29, 54, .08), 0 26px 42px rgba(16, 29, 54, .12);
+}
+.objective-card:hover::before { transform: scale(1.35) translate(-8px, 8px); }
+.objective-card h3 { position: relative; margin: .8rem 0 .5rem; transform: translateZ(18px); }
+.objective-card p { position: relative; transform: translateZ(12px); }
+.objective-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 .35rem;
+  border: 1px solid rgba(184, 134, 47, .34);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #f5ead5);
+  color: #8b641f;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  box-shadow: 0 3px 8px rgba(16, 29, 54, .08);
+  transform: translateZ(24px);
+}
+.objective-accent {
+  position: absolute;
+  right: 1.45rem;
+  bottom: 1.5rem;
+  width: 25px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: .5;
+  transition: width .3s ease, opacity .3s ease;
+}
+.objective-card:hover .objective-accent { width: 48px; opacity: 1; }
+@keyframes card-arrive {
+  from { opacity: 0; transform: translateY(22px) rotateX(5deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+@keyframes orbit-drift {
+  from { transform: translate3d(0, -8px, 0) scale(.96); }
+  to { transform: translate3d(0, 12px, 0) scale(1.04); }
+}
+@media (max-width: 699px) {
+  .what-we-do-hero::after { width: 135px; right: -28px; top: 13%; }
+  .objective-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .what-we-do-hero::after, .objective-card { animation: none; }
+  .objective-card, .objective-card::before, .objective-accent { transition: none; }
+  .objective-card:hover, .objective-card:focus-within { transform: none; }
+}
+
 /* content blocks */
 .two-col { display: grid; gap: 2.5rem; }
 @media (min-width: 900px) { .two-col { grid-template-columns: 1fr 1fr; } }
