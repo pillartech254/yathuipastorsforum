@@ -11,7 +11,7 @@ export default function Membership() {
       <section className="section membership-content">
         <div className="wrap two-col">
           <div className="content-panel membership-rules-panel">
-            <h2>Group constitution and by-laws</h2>
+            <h2>What you need to know before joining</h2>
             <ol className="rules membership-rules">
               {bylaws.map((b) => <li key={b}>{b}</li>)}
             </ol>
