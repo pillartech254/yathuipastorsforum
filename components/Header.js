@@ -34,6 +34,7 @@ export default function Header() {
             ))}
           </div>
         </details>
+        <Link className="donate-button" href="/contact"><span aria-hidden="true">♥</span><span>Donate</span></Link>
         <LanguageTools />
       </div>
     </header>

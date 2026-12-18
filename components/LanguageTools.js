@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const sw = {
-  'About': 'Kuhusu sisi', 'What we do': 'Tunachofanya', 'Activities': 'Shughuli', 'Leadership': 'Uongozi', 'Membership': 'Uanachama', 'Contact': 'Mawasiliano', 'Menu': 'Menyu',
+  'About': 'Kuhusu sisi', 'What we do': 'Tunachofanya', 'Activities': 'Shughuli', 'Leadership': 'Uongozi', 'Membership': 'Uanachama', 'Contact': 'Mawasiliano', 'Donate': 'Changia', 'Menu': 'Menyu',
   'One body, many churches,': 'Mwili mmoja, makanisa mengi,', 'one Yathui.': 'Yathui moja.',
   'Pastors and preachers from different denominations, standing together to serve one God, support one another and serve our community.': 'Wachungaji na wahubiri kutoka madhehebu mbalimbali, wakiwa pamoja kumtumikia Mungu mmoja, kusaidiana na kulitumikia jamii yetu.',
   'Join the forum': 'Jiunge na jukwaa', 'Who we are': 'Sisi ni nani', 'Founded': 'Ilianzishwa', 'Where we serve': 'Tunatumikia wapi', 'Registered with': 'Imesajiliwa na',
