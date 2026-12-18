@@ -8,15 +8,15 @@ export default function Membership() {
   return (
     <>
       <PageHero title="Membership" lead="Who can join, and what the group asks of its members." />
-      <section className="section">
+      <section className="section membership-content">
         <div className="wrap two-col">
-          <div>
+          <div className="content-panel membership-rules-panel">
             <h2>Group constitution and by-laws</h2>
-            <ol className="rules">
+            <ol className="rules membership-rules">
               {bylaws.map((b) => <li key={b}>{b}</li>)}
             </ol>
           </div>
-          <div>
+          <div className="content-panel membership-join-panel">
             <h2>How to join</h2>
             <p>
               Online registration is coming soon. For now, call the Secretary or Chairperson to register and

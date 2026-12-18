@@ -7,7 +7,7 @@ export default function Contact() {
   return (
     <>
       <PageHero title="Contact us" lead={`Call any of the officials. We serve ${site.location}.`} />
-      <section className="section">
+      <section className="section contact-content">
         <div className="wrap two-col">
           <div>
             <h2>Call the officials</h2>

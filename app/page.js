@@ -4,7 +4,7 @@ import { about, objectives, activities, site } from '@/lib/content';
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="hero home-hero">
         <div className="wrap hero-grid">
           <div>
             <h1>One body, many churches, <em>one Yathui.</em></h1>
@@ -28,7 +28,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section home-pillars">
         <div className="wrap two-col">
           <div>
             <h2>Our vision</h2>
@@ -42,13 +42,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section alt home-commitments">
         <div className="wrap">
           <h2>What we do</h2>
           <p className="lead">Nine commitments guide the forum&rsquo;s work with pastors and with the community.</p>
           <div className="grid cols-3">
             {objectives.slice(0, 6).map((o) => (
-              <div className="item" key={o.title}>
+              <div className="item home-card" key={o.title}>
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
               </div>
@@ -60,12 +60,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section home-activities">
         <div className="wrap">
           <h2>How members come together</h2>
           <div className="grid cols-2">
             {activities.map((a) => (
-              <div className="item" key={a.title}>
+              <div className="item home-card" key={a.title}>
                 <h3>{a.title}</h3>
                 <p>{a.text}</p>
               </div>
