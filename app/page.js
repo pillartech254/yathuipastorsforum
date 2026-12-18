@@ -19,7 +19,7 @@ export default function Home() {
           </div>
           <dl className="hero-note">
             <dt>Founded</dt>
-            <dd>{site.founded}, by Rev. Rose Katita, ACC Yathui Division</dd>
+            <dd>{site.founded}, by ROSE KATITA- THE ACC, YATHUI DIVISION</dd>
             <dt>Where we serve</dt>
             <dd>{site.location}</dd>
             <dt>Registered with</dt>
