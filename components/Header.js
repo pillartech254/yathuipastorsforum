@@ -8,9 +8,13 @@ export default function Header() {
       <div className="topbar">
         <div className="wrap topbar-inner">
           <span>⌖ &nbsp;Yathui, Machakos County, Kenya</span><i aria-hidden="true" />
-          <a href="mailto:info@yathuipastorsforum.org">✉ &nbsp;info@yathuipastorsforum.org</a><i aria-hidden="true" />
+          <a href="mailto:yathuipastorsforum@gmail.com">✉ &nbsp;yathuipastorsforum@gmail.com</a><i aria-hidden="true" />
           <a href="tel:+254711218498">☎ &nbsp;+254 711 218 498</a>
         </div>
+      </div>
+      <div className="verse-marquee" aria-label="Bible verse, Psalm 133 verse 1">
+        <strong className="verse-label">A WORD FOR UNITY</strong>
+        <div className="verse-window"><span>“Behold, how good and how pleasant it is for brethren to dwell together in unity!” &nbsp;— Psalm 133:1 (KJV)</span></div>
       </div>
       <div className="wrap header-main">
         <Link href="/" className="brand">
