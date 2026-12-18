@@ -51,6 +51,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .nav-mobile .menu { position: absolute; right: 0; top: 110%; background: var(--white); border: 1px solid var(--line); border-radius: 8px; min-width: 210px; padding: .5rem; display: grid; box-shadow: 0 10px 30px rgba(16, 29, 54, .12); }
 .nav-mobile .menu a { padding: .65rem .8rem; border-radius: 6px; }
 .nav-mobile .menu a:hover { background: var(--blue-soft); }
+.language-switch { display: inline-flex; align-items: center; gap: .4rem; padding: .48rem .72rem; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(145deg,#fff,#f1f4f9); color: var(--ink); font: 600 .84rem var(--sans); white-space: nowrap; cursor: pointer; box-shadow: 0 3px 9px rgba(16,29,54,.08); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.language-switch:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 7px 15px rgba(16,29,54,.12); }
 @media (min-width: 900px) { .nav-desktop { display: flex; } .nav-mobile { display: none; } }
 
 /* buttons */

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { nav } from '@/lib/content';
+import LanguageTools from '@/components/LanguageTools';
 
 export default function Header() {
   return (
@@ -21,6 +22,7 @@ export default function Header() {
             ))}
           </div>
         </details>
+        <LanguageTools />
       </div>
     </header>
   );
