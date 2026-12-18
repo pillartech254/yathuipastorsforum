@@ -22,7 +22,12 @@ function LoginForm() {
       router.push('/admin');
       router.refresh();
     } catch (err) {
-      setError(err.message || 'Sign in failed. Check your email and password.');
+      setError(
+        err.name === 'AbortError'
+          ? 'The sign-in request timed out. Check your connection and confirm the Supabase URL and anon key in Vercel, then try again.'
+          : err.message || 'Sign in failed. Check your email and password.'
+      );
+    } finally {
       setBusy(false);
     }
   }
