@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { nav, contacts, site } from '@/lib/content';
+import { CallButton } from '@/components/ContactActions';
 
 export default function Footer() {
   return (
@@ -23,7 +24,7 @@ export default function Footer() {
             <h3>Call us</h3>
             <ul>
               {contacts.map((c) => (
-                <li key={c.role}>{c.role}: <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></li>
+                <li key={c.role} className="footer-contact-row"><span>{c.role}</span><CallButton phone={c.phone} role={c.role} className="footer-call" /></li>
               ))}
             </ul>
           </div>

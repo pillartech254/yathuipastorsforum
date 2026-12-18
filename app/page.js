@@ -74,7 +74,9 @@ export default function Home() {
           <div className="leadership-contact-grid">
             {['Chairperson', 'Treasurer', 'Secretary'].map((role) => {
               const contact = contacts.find((item) => item.role === role);
-              return <a className="leadership-contact" key={role} href={`tel:${contact.phone.replace(/\s/g, '')}`}><span className="contact-initial">{role[0]}</span><span><strong>{role}</strong><small>☎ &nbsp;{contact.phone}</small></span><b aria-hidden="true">☎</b></a>;
+              const digits = contact.phone.replace(/\D/g, '');
+              const tel = digits.startsWith('0') ? `254${digits.slice(1)}` : digits;
+              return <div className="leadership-contact" key={role}><span className="contact-initial">{role[0]}</span><span><strong>{role}</strong><small>Forum leadership</small></span><a className="leadership-call" href={`tel:+${tel}`} aria-label={`Call ${role} at ${contact.phone}`}>Call</a></div>;
             })}
           </div>
         </div>

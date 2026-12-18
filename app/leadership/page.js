@@ -1,5 +1,6 @@
 import PageHero from '@/components/PageHero';
 import { officeBearers, contacts } from '@/lib/content';
+import { CallButton } from '@/components/ContactActions';
 
 export const metadata = { title: 'Leadership' };
 
@@ -28,7 +29,7 @@ export default function Leadership() {
             {contacts.map((c) => (
               <li key={c.role}>
                 <span>{c.role}</span>
-                <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>
+                <CallButton phone={c.phone} role={c.role} />
               </li>
             ))}
           </ul>
