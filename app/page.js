@@ -1,43 +1,36 @@
 import Link from 'next/link';
-import { about, objectives, activities, site } from '@/lib/content';
+import { about, objectives, activities, contacts, site } from '@/lib/content';
 
 export default function Home() {
   return (
     <>
-      <section className="hero home-hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1>One body, many churches, <em>one Yathui.</em></h1>
-            <p>
-              Pastors and preachers from different denominations, standing together to serve one God, support
-              one another and serve our community.
-            </p>
-            <div className="btn-row">
-              <Link href="/membership" className="btn">Join the forum</Link>
-              <Link href="/about" className="btn ghost">Who we are</Link>
-            </div>
+      <section className="home-hero">
+        <div className="wrap home-hero-content">
+          <span className="eyebrow">Yathui, Machakos County</span>
+          <h1>Together in Christ<br /><em>for Greater Impact</em></h1>
+          <p>Pastors and preachers from different denominations, standing together to serve one God, support one another and serve our community.</p>
+          <div className="btn-row">
+            <Link href="/membership" className="btn">♟ &nbsp;Join the Forum &nbsp;→</Link>
+            <Link href="/about" className="btn ghost">ⓘ &nbsp;Who we are</Link>
           </div>
-          <dl className="hero-note">
-            <dt>Founded</dt>
-            <dd>{site.founded}, by ROSE KATITA- THE ACC, YATHUI DIVISION</dd>
-            <dt>Where we serve</dt>
-            <dd>{site.location}</dd>
-            <dt>Registered with</dt>
-            <dd>Sub-County Social Development Office, Mwala</dd>
-          </dl>
         </div>
+        <div className="hero-gold-edge" aria-hidden="true" />
       </section>
 
       <section className="section home-pillars">
-        <div className="wrap two-col">
-          <div>
-            <h2>Our vision</h2>
-            <p className="statement">{about.vision}</p>
+        <div className="wrap home-feature-grid">
+          <div className="feature-card">
+            <span className="feature-icon" aria-hidden="true">◉</span><div><h2>Our Vision</h2>
+            <p>{about.vision}</p></div>
           </div>
-          <div>
-            <h2>Our mission</h2>
+          <div className="feature-card">
+            <span className="feature-icon" aria-hidden="true">◎</span><div><h2>Our Mission</h2>
             <p>{about.mission}</p>
-            <Link href="/about" className="btn dark">Read our story</Link>
+            </div>
+          </div>
+          <div className="feature-card feature-about">
+            <h2>About the Forum</h2><p>Preachers from many denominations, one shared calling.</p>
+            <Link href="/about" className="btn">Learn More &nbsp;→</Link>
           </div>
         </div>
       </section>
@@ -70,6 +63,19 @@ export default function Home() {
                 <p>{a.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-leadership">
+        <div className="wrap">
+          <h2>Contact Forum Leadership</h2>
+          <p>For official inquiries, support and communication, reach our leadership team.</p>
+          <div className="leadership-contact-grid">
+            {['Chairperson', 'Treasurer', 'Secretary'].map((role) => {
+              const contact = contacts.find((item) => item.role === role);
+              return <a className="leadership-contact" key={role} href={`tel:${contact.phone.replace(/\s/g, '')}`}><span className="contact-initial">{role[0]}</span><span><strong>{role}</strong><small>☎ &nbsp;{contact.phone}</small></span><b aria-hidden="true">☎</b></a>;
+            })}
           </div>
         </div>
       </section>

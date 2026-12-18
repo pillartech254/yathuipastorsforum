@@ -4,6 +4,7 @@ import { nav, contacts, site } from '@/lib/content';
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <div className="footer-motto">Serving Together <span>✝</span> for the Glory of God</div>
       <div className="wrap">
         <div className="cols">
           <div>

@@ -5,18 +5,26 @@ import LanguageTools from '@/components/LanguageTools';
 export default function Header() {
   return (
     <header className="site-header">
-      <div className="wrap">
+      <div className="topbar">
+        <div className="wrap topbar-inner">
+          <span>⌖ &nbsp;Yathui, Machakos County, Kenya</span><i aria-hidden="true" />
+          <a href="mailto:info@yathuipastorsforum.org">✉ &nbsp;info@yathuipastorsforum.org</a><i aria-hidden="true" />
+          <a href="tel:+254711218498">☎ &nbsp;+254 711 218 498</a>
+        </div>
+      </div>
+      <div className="wrap header-main">
         <Link href="/" className="brand">
-          Yathui <span>Pastors&rsquo;</span> Forum
+          <span className="brand-mark" aria-hidden="true">✝</span>
+          <span className="brand-copy"><strong>Yathui Pastors&rsquo; Forum</strong><small>One Body, Many Churches</small></span>
         </Link>
         <nav className="nav-desktop" aria-label="Main">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href}>{n.label}</Link>
-          ))}
+          <Link href="/" className="nav-home">Home</Link>
+          {nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
         </nav>
         <details className="nav-mobile">
           <summary>Menu</summary>
           <div className="menu">
+            <Link href="/">Home</Link>
             {nav.map((n) => (
               <Link key={n.href} href={n.href}>{n.label}</Link>
             ))}
